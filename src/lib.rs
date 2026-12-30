@@ -599,7 +599,10 @@ fn evaluate_request_inner(
                 error = %err,
                 "casbin policy: enforce error; denying request"
             );
-            PolicyDecision::deny(format!("casbin enforce error: {err}"), &version_hash)
+            PolicyDecision::deny(
+                "casbin enforce error: the policy could not be evaluated",
+                &version_hash,
+            )
         }
     }
 }

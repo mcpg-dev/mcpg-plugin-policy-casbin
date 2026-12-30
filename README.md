@@ -135,7 +135,9 @@ Decision mapping:
 | A policy line matched and denies (deny-override models) | `Deny` | The matched policy lines, joined. |
 | Nothing matched, `on_default_deny: not_applicable` | `NotApplicable` | — |
 | Nothing matched, `on_default_deny: deny` | `Deny` | `casbin: default-deny (no policy matched)` |
-| The enforcer itself errored | `Deny` | `casbin enforce error: …` |
+| The enforcer itself errored | `Deny` | `casbin enforce error: the policy could not be evaluated`. The cause is in the log. |
+
+The reason is shown to the caller. Do not put a secret into a policy line.
 
 Chain composition follows from that mapping: the gateway walks
 `governance.policy.engine[]` in order, short-circuiting on the first `Allow` or
